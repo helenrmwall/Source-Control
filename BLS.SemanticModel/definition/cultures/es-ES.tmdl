@@ -1,0 +1,70 @@
+cultureInfo es-ES
+	translations
+		model Model
+			table 'Civilian Labor Force'
+				caption: Fuerza Laboral Civil
+				description: Tabla que contiene los totales de la fuerza laboral civil por fecha.
+				column 'Labor Force'
+					caption: Fuerza Laboral
+					description: Número de personas en la fuerza laboral civil en la fecha dada.
+				column Date
+					caption: Fecha
+					description: La fecha de la medición de la fuerza laboral.
+			table 'Unemloyment Rate'
+				caption: Tasa de Desempleo
+				description: Almacena los porcentajes de la tasa de desempleo por fecha.
+				column 'Unemployment Rate'
+					caption: Tasa de Desempleo
+					description: Porcentaje de la tasa de desempleo para la fecha.
+				column Date
+					caption: Fecha
+					description: La fecha asociada con la tasa de desempleo.
+			table Dates
+				caption: Fechas
+				description: Tabla de calendario genérica con fecha, inicio de mes y año.
+				column Date
+					caption: Fecha
+					description: Campo de fecha del calendario.
+				column 'Start of Month'
+					caption: Inicio de Mes
+					description: Primer día del mes para la fecha dada.
+				column Year
+					caption: Año
+					description: Año correspondiente a la fecha.
+			table 'Civilian Uemployment'
+				caption: Desempleo Civil
+				description: Contiene conteos de desempleo civil por fecha (nota el error tipográfico en el nombre de la tabla).
+				column Unemployment
+					caption: Desempleo
+					description: Número de civiles desempleados en la fecha.
+				column Date
+					caption: Fecha
+					description: Fecha del conteo de desempleo.
+			table 'Civilian Employment'
+				caption: Empleo Civil
+				description: Contiene conteos de empleo civil por fecha.
+				column Employment
+					caption: Empleo
+					description: Número de civiles empleados en la fecha.
+				column Date
+					caption: Fecha
+					description: Fecha del conteo de empleo.
+			table Calculations
+				caption: Cálculos
+				description: Contiene las medidas calculadas que resumen métricas laborales y de empleo.
+				measure 'Total Cilivian Labor Force'
+					caption: Total de Fuerza Laboral Civil
+					description: Suma todos los valores de Fuerza Laboral de la tabla Fuerza Laboral Civil y multiplica el resultado por 10 (factor de escala).
+				measure 'Unemployment Rate'
+					caption: Tasa de Desempleo
+					description: Toma el promedio de la columna Tasa de Desempleo de la tabla Unemloyment Rate y divide por 100 para expresarlo como un decimal.
+				measure 'Civilian Employment'
+					caption: Empleo Civil
+					description: Suma los valores de empleo de la tabla Civilian Employment.
+				measure 'Civilian Unemployment'
+					caption: Desempleo Civil
+					description: Suma los valores de desempleo de la tabla Civilian Uemployment.
+				measure 'Check Employment Rate'
+					caption: Verificar Tasa de Empleo
+					description: Calcula la tasa de empleo dividiendo [Civilian Employment] por [Total Cilivian Labor Force]; devuelve vacío si el denominador es cero.
+

@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Civilian Labor Force","Unemloyment Rate","Civilian Employment","Civilian Uemployment","Dates","Calculations"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table 'Civilian Labor Force'
+ref table DateTableTemplate_fb0b6ca9-f471-48c5-b3cd-6b0adadcea68
+ref table 'Unemloyment Rate'
+ref table Dates
+ref table LocalDateTable_c697c83c-8484-40f5-9e6d-490e4034aeda
+ref table LocalDateTable_94944a54-1385-402d-8bbe-8db9eac4614e
+ref table 'Civilian Uemployment'
+ref table 'Civilian Employment'
+ref table Calculations
+
+ref cultureInfo en-US
+ref cultureInfo es-ES
+

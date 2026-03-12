@@ -1,0 +1,48 @@
+/// Houses calculated measures summarizing labor/employment metrics.
+table Calculations
+	lineageTag: e2bfd84a-fe94-48f3-937c-59140eb88efd
+
+	/// Adds up all Labor Force values from the Civilian Labor Force table, then multiplies the result by 10 (a scaling factor).
+	measure 'Total Cilivian Labor Force' = SUM('Civilian Labor Force'[Labor Force]) * 10
+		formatString: 0
+		lineageTag: 030a747e-b4ac-4618-a9f1-8bb45172bc31
+
+	/// Takes the average of the Unemployment Rate column from the Unemloyment Rate table and divides by 100 to express as a decimal fraction.
+	measure 'Unemployment Rate' = AVERAGE('Unemloyment Rate'[Unemployment Rate]) / 100
+		formatString: 0.000
+		lineageTag: 57b1dc2e-55fb-4618-97f9-35a25e6d6e68
+
+	/// Totals the Employment figures from the Civilian Employment table.
+	measure 'Civilian Employment' = SUM('Civilian Employment'[Employment])
+		formatString: 0
+		lineageTag: 1aa21ebe-629d-4d1c-8c87-ec43d0c0de79
+
+	/// Totals the Unemployment figures from the Civilian Uemployment table.
+	measure 'Civilian Unemployment' = SUM('Civilian Uemployment'[Unemployment])
+		formatString: 0
+		lineageTag: cefb558f-a713-4d23-a1b8-482783f62d2c
+
+	/// Calculates employment rate by dividing [Civilian Employment] by [Total Cilivian Labor Force]; returns blank if the denominator is zero.
+	measure 'Check Employment Rate' =
+			
+			DIVIDE(
+			    [Civilian Employment],
+			    [Total Cilivian Labor Force],
+			    BLANK()
+			)
+		lineageTag: 35c58b55-657f-4b7a-94e2-610501bf53e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Calculations = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

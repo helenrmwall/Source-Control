@@ -1,0 +1,51 @@
+/// Holds civilian unemployment counts by date (note typo in table name).
+table 'Civilian Uemployment'
+	lineageTag: ad180deb-0158-419a-b381-1112124f4523
+
+	/// Number of unemployed civilians on the date.
+	column Unemployment
+		dataType: int64
+		formatString: 0
+		lineageTag: f62f0fa6-1864-4a5c-bcd0-25518ccc13ae
+		summarizeBy: sum
+		sourceColumn: Unemployment
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date of the unemployment count.
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ae899e6b-028e-4bec-9fae-58b8a1c77160
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Civilian Uemployment' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents("https://api.bls.gov/publicAPI/v1/timeseries/data/LNS13000000"), 28591),
+				    Results = Source[Results],
+				    series = Results[series],
+				    series1 = series{0},
+				    data = series1[data],
+				    #"Converted to Table" = Table.FromList(data, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to Table", "Column1", {"year", "period", "value"}, {"year", "period", "value"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Expanded Column1","M","",Replacer.ReplaceText,{"period"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"year", Int64.Type}, {"period", Int64.Type}, {"value", Int64.Type}}),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Changed Type", {"value"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Errors", "Date", each #date([year], [period], 1), Date.Type),
+				    #"Removed Errors1" = Table.RemoveRowsWithErrors(#"Added Custom", {"Date"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Errors1",{{"value", "Unemployment"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"period", "year"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 104,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 804.33332824707031,
+            "y": 293
+          },
+          "nodeIndex": "Civilian Labor Force",
+          "nodeLineageTag": "772e1a14-c178-4255-a244-94f340d801b3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 292
+          },
+          "nodeIndex": "Civilian Employment",
+          "nodeLineageTag": "a0210316-8542-4786-b4fd-035c3257b589",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 266,
+            "y": 290
+          },
+          "nodeIndex": "Civilian Uemployment",
+          "nodeLineageTag": "ad180deb-0158-419a-b381-1112124f4523",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 347,
+            "y": 0
+          },
+          "nodeIndex": "Dates",
+          "nodeLineageTag": "bb4b1800-9e27-4262-8114-b41cfc818d80",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 538,
+            "y": 292
+          },
+          "nodeIndex": "Unemloyment Rate",
+          "nodeLineageTag": "9aa80f11-d8b6-4f43-98a0-e7cf68906492",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1088.3333282470703,
+            "y": 158.5
+          },
+          "nodeIndex": "Calculations",
+          "nodeLineageTag": "e2bfd84a-fe94-48f3-937c-59140eb88efd",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

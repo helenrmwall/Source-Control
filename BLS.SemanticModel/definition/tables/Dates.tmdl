@@ -1,0 +1,67 @@
+/// Generic calendar table with date, start of month, and year columns.
+table Dates
+	lineageTag: bb4b1800-9e27-4262-8114-b41cfc818d80
+
+	/// Calendar date field.
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 82320eab-6e80-4bf5-8d0a-aa56126f134e
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 4fdd7d15-aa16-45a3-b3a2-329c4e44516b
+			defaultHierarchy: LocalDateTable_c697c83c-8484-40f5-9e6d-490e4034aeda.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// First day of the month for the given date.
+	column 'Start of Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 42d6d91e-690a-4691-a059-aaeb36fceb72
+		summarizeBy: none
+		sourceColumn: Start of Month
+
+		variation Variation
+			isDefault
+			relationship: 22fba2b1-0372-48ae-882c-3129e1aa9a01
+			defaultHierarchy: LocalDateTable_94944a54-1385-402d-8bbe-8db9eac4614e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Year corresponding to the date.
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: f0e80197-4774-4bc8-a98c-1b87ed71ef87
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dates = m
+		mode: import
+		source =
+				let
+				    Start = #date(2023, 1, 1),
+				    End = DateTime.Date(DateTimeZone.LocalNow()),
+				    Source = {Number.From(Start)..Number.From(End)},
+				    #"Converted to Table" = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Renamed Columns" = Table.RenameColumns(#"Converted to Table",{{"Column1", "Date"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Start of Month", each Date.StartOfMonth([Date]), Date.Type),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Year", each Date.Year([Date]), Int64.Type)
+				in
+				    #"Added Custom1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

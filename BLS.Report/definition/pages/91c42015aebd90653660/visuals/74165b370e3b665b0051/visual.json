@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "74165b370e3b665b0051",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 720.003643153149,
+    "width": 1279.5919668473064
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dates"
+                    }
+                  },
+                  "Property": "Start of Month"
+                }
+              },
+              "queryRef": "Dates.Start of Month",
+              "nativeQueryRef": "Start of Month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calculations"
+                    }
+                  },
+                  "Property": "Unemployment Rate"
+                }
+              },
+              "queryRef": "Calculations.Unemployment Rate",
+              "nativeQueryRef": "Unemployment Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calculations"
+                    }
+                  },
+                  "Property": "Check Employment Rate"
+                }
+              },
+              "queryRef": "Calculations.Check Employment Rate",
+              "nativeQueryRef": "Check Employment Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calculations"
+                    }
+                  },
+                  "Property": "Civilian Employment"
+                }
+              },
+              "queryRef": "Calculations.Civilian Employment",
+              "nativeQueryRef": "Civilian Employment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calculations"
+                    }
+                  },
+                  "Property": "Civilian Unemployment"
+                }
+              },
+              "queryRef": "Calculations.Civilian Unemployment",
+              "nativeQueryRef": "Civilian Unemployment"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calculations"
+                    }
+                  },
+                  "Property": "Total Cilivian Labor Force"
+                }
+              },
+              "queryRef": "Calculations.Total Cilivian Labor Force",
+              "nativeQueryRef": "Total Cilivian Labor Force"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

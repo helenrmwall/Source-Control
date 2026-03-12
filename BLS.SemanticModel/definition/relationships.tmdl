@@ -1,0 +1,26 @@
+relationship 4fdd7d15-aa16-45a3-b3a2-329c4e44516b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dates.Date
+	toColumn: LocalDateTable_c697c83c-8484-40f5-9e6d-490e4034aeda.Date
+
+relationship 22fba2b1-0372-48ae-882c-3129e1aa9a01
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dates.'Start of Month'
+	toColumn: LocalDateTable_94944a54-1385-402d-8bbe-8db9eac4614e.Date
+
+relationship 25592cbe-a845-15ba-0482-80be7d1bec1b
+	fromColumn: 'Civilian Employment'.Date
+	toColumn: Dates.Date
+
+relationship 4b8f6fb5-207f-af5d-f0c5-8ba06d5e3a1e
+	fromColumn: 'Civilian Uemployment'.Date
+	toColumn: Dates.Date
+
+relationship 624092b8-0ece-e258-247f-bbe01c92c507
+	fromColumn: 'Unemloyment Rate'.Date
+	toColumn: Dates.Date
+
+relationship 39a32972-a9f2-ac35-c480-3d6759a6ae3b
+	fromColumn: 'Civilian Labor Force'.Date
+	toColumn: Dates.Date
+
